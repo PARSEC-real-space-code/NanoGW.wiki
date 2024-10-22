@@ -1,4 +1,4 @@
-This package has been tested on various architectures using Intel, Nvidia, GNU, or IBM compilers. To compile the code, follow these steps:
+This package has been tested on various architectures using Intel, NVIDIA, GNU, or IBM compilers. To compile the code, follow these steps:
 * Review the machine-dependent parameter files in the [config](https://github.com/PARSEC-real-space-code/NanoGW/tree/main/config) directory. Choose the one that matches your system and modify it if necessary, or create a new file for your configuration. The default extensions of executable files are typically `.mpi` (for parallel versions with MPI) or `.ser` (for serial versions without MPI).
 
 * Compile the extra libraries in [LIB](https://github.com/PARSEC-real-space-code/NanoGW/tree/main/LIB) before building the main NanoGW code:
@@ -44,5 +44,7 @@ ifx -c /opt/intel/oneapi/mkl/latest/include/mkl_dfti.f90
 Tools to calculate exchange-correlation functionals are an essential part of DFT codes. NanoGW uses an obsolete version of the LIBXC library developed by [the OCTOPUS team](https://www.octopus-code.org). A copy of these codes can be found in the [LIB](https://github.com/PARSEC-real-space-code/NanoGW/tree/main/LIB) directory. You also need to define the location of the libraries in your `make.*.h` file.
 
 ### GPU support
-The new version of NanoGW supports GPU offloading when using the Lanczos method in the SIGMA calculation. To take advantage of this feature, ensure that your system has the appropriate GPU drivers and libraries installed. The current version supports several GPU configurations. If you use NVIDIA GPUs and CUDA libraries, add `-D_CUDA` in your `make.*.h` file. 
+The new version of NanoGW supports GPU offloading when using the Lanczos method in the SIGMA calculation. To take advantage of this feature, ensure that your system has the appropriate GPU drivers and libraries installed. The current version supports several GPU configurations. If you use NVIDIA GPUs and CUDA libraries, add `-D_CUDA` in your `make.*.h` file.
 
+## Porting issues
+As long as you use a reliable Fortran compiler and the environment is properly defined, porting the code to new machines should be painless. There are no major machine-dependent functions in the source code. However, if you use GNU Fortran, you may encounter issues with the BLAS dot product functions. In such cases, sepecify the auxiliary source file `AUX_SRC = aux_gfortran.f90` in your `make.*.h` file. Otherwise, use `AUX_SRC = aux_generic.f90`. These wrapper files can be found in the [shared](https://github.com/PARSEC-real-space-code/NanoGW/tree/main/shared) directory.
