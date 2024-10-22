@@ -17,7 +17,7 @@ cd ../..
 
 * Use `make` to see available compiling options. Set the `MACH` parameter either in [Makefile](https://github.com/PARSEC-real-space-code/NanoGW/blob/main/Makefile) or when running the `make` command, for example:
 ```bash
-make sigma MACH=gfortran
+make sigma MACH=ubuntu_intel
 ```
 
 ## Dependencies with external libraries
@@ -47,4 +47,4 @@ Tools to calculate exchange-correlation functionals are an essential part of DFT
 The new version of NanoGW supports GPU offloading when using the Lanczos method in the SIGMA calculation. To take advantage of this feature, ensure that your system has the appropriate GPU drivers and libraries installed. The current version supports several GPU configurations. If you use NVIDIA GPUs and CUDA libraries, add `-D_CUDA` in your `make.*.h` file.
 
 ## Porting issues
-As long as you use a reliable Fortran compiler and the environment is properly defined, porting the code to new machines should be painless. There are no major machine-dependent functions in the source code. However, if you use GNU Fortran, you may encounter issues with the BLAS dot product functions. In such cases, sepecify the auxiliary source file `AUX_SRC = aux_gfortran.f90` in your `make.*.h` file. Otherwise, use `AUX_SRC = aux_generic.f90`. These wrapper files can be found in the [shared](https://github.com/PARSEC-real-space-code/NanoGW/tree/main/shared) directory.
+As long as you use a reliable Fortran compiler and the environment is properly defined, porting the code to new machines should be painless. There are no major machine-dependent functions in the source code. However, if you use GNU Fortran, you may encounter issues with the BLAS dot product functions. In such cases, specify the auxiliary source file `AUX_SRC = aux_gfortran.f90` in your `make.*.h` file. Otherwise, use `AUX_SRC = aux_generic.f90`. These wrapper files can be found in the [shared](https://github.com/PARSEC-real-space-code/NanoGW/tree/main/shared) directory.
